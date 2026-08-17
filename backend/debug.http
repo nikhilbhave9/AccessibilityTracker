@@ -1,0 +1,34 @@
+### Health (root alias)
+GET http://127.0.0.1:8000/health
+
+### Health (versioned)
+GET http://127.0.0.1:8000/api/v1/health
+
+### Geocode
+GET http://127.0.0.1:8000/api/v1/geocode?query=Connaught Place, New Delhi, Delhi
+
+### Search (defaults for priorities)
+POST http://127.0.0.1:8000/api/v1/search
+Content-Type: application/json
+
+{
+  "query": "Khan Market, New Delhi, Delhi",
+  "radius": 2000,
+  "place_type": "cafe"
+}
+
+### Search (explicit priorities)
+POST http://127.0.0.1:8000/api/v1/search
+Content-Type: application/json
+
+{
+  "query": "Connaught Place, New Delhi, Delhi",
+  "radius": 1500,
+  "place_type": "restaurant",
+  "accessibility_priorities": {
+    "wheelchair_accessible_entrance": 3,
+    "wheelchair_accessible_parking": 2,
+    "wheelchair_accessible_restroom": 2,
+    "wheelchair_accessible_seating": 1
+  }
+}

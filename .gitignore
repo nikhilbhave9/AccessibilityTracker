@@ -6,7 +6,8 @@ venv
 backend/venv/
 notes.md
 .env
-.vscode
+.vscode/*
+!.vscode/launch.json
 __pycache__/
 
 # Notebooks and local scratch
